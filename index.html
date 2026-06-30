@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دنیای ما</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Tahoma', sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            z-index: 1;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            max-width: 85%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #fff;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            line-height: 1.5;
+            display: inline-block;
+        }
+
+        button span {
+            display: block;
+        }
+
+        button .click-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: white;
+            color: #090A0F;
+            box-shadow: 0 0 25px white;
+        }
+
+        #secret-message {
+            display: none;
+            margin-top: 25px;
+            font-size: 1.6rem; 
+            font-weight: bold;
+            color: #ffffff;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        .love-text {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.4rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <div class="stars" id="star-container"></div>
+
+    <div class="container">
+        <h1>برای تو، از میان ستاره‌ها ✨</h1>
+        <p>هر ستاره‌ای که اینجا می‌بینی، یک دلیل برای دوست داشتنت است.</p>
+        
+        <button onclick="revealMessage()">
+            <span>یک سورپرایز برات دارم</span>
+            <span class="click-text">کلیک کن</span>
+        </button>
+        
+        <div id="secret-message">
+            تولدت مبارک دخترم🙃❤️
+            <span class="love-text">دوست دارم💝💖</span>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('star-container');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            container.appendChild(star);
+        }
+
+        function revealMessage() {
+            const msg = document.getElementById('secret-message');
+            msg.style.display = 'block';
+            document.querySelector('button').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+
